@@ -7,7 +7,8 @@ Frame-drop context for QA/staging builds of **any** game. No game references, no
   Editor), or game code sets `PerfKit.Enabled = true`. While off: no per-frame work (`Update` returns on a `bool`);
   one `File.Exists` every 2 s.
 - **Output** goes to its own logcat tag, `adb logcat -s PerfKit`. Lines `on ...` / `off` mark the switch. In the
-  Editor the same text goes to the Unity log with a `[PerfKit]` prefix; the Android path never uses the Unity log.
+  Editor and on iOS (any non-Android player) the same text goes to the Unity log with a `[PerfKit]` prefix; the
+  Android path never uses the Unity log.
 - **While on**, every dropped frame (`ft > target * 1.5`) is logged with CPU / render / GPU times, RAM, GC, scene and
   context, plus a heartbeat every 5 s. A normal frame allocates nothing. See [CHANGELOG](CHANGELOG.md).
 
@@ -113,3 +114,10 @@ with scene and ctx, HB after 5 s). Both assemblies compile only when `com.unity.
 (`versionDefines` → `PERFKIT_HAS_TEST_FRAMEWORK`), so a game without it gets no NUnit errors. Run from Window > General
 > Test Runner, or in batchmode: `Unity.exe -batchmode -projectPath <proj> -runTests -testPlatform PlayMode -testResults
 r.xml` with `"testables": ["com.qa.perfkit"]` in `manifest.json`.
+
+## iOS
+
+Compiled out of production the same way (`!PRODUCTION`, `!QAKIT_DISABLED` are platform-agnostic). Output goes to the Unity log as `[PerfKit] ...` (Xcode console /
+Console.app). Switch it on with the scripting define `QAKIT_FORCE_ON` on a QA build (never on a store build), or place
+`perfkit.on` in the app Documents dir (`persistentDataPath`) through Finder / Xcode file sharing if the game enables
+`UIFileSharingEnabled`, or set `PerfKit.Enabled = true` from game code. Testing Tools Box reads Android (adb) only.

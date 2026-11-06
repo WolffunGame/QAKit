@@ -90,3 +90,10 @@ LoadTimeKit.Ready += r => Debug.Log($"{r.readyMs} ms on {r.device}");
 LoadTimeResult last = LoadTimeKit.Result;   // null before Ready
 bool recording = LoadTimeKit.IsRecording;   // false after the post-Ready window
 ```
+
+## iOS
+
+Compiled out of production the same way (`!PRODUCTION`, `!QAKIT_DISABLED` are platform-agnostic). It always records (no flag). Output goes to the Unity log as
+`[LoadTimeKit] ...` (Xcode console / Console.app); results are appended to `loadtime.jsonl` in the app Documents dir
+(`persistentDataPath`). T0 is engine start on iOS (there is no process-start time), so iOS numbers are not comparable
+to Android. Testing Tools Box reads Android (adb) only.

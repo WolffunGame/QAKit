@@ -67,3 +67,11 @@ ExceptionKit.Captured += e => overlay.Show($"#{e.Index} {e.Condition}");
 bool on = ExceptionKit.IsOn;
 IReadOnlyList<CapturedException> all = ExceptionKit.Recent;
 ```
+
+## iOS
+
+Compiled out of production the same way (`!PRODUCTION`, `!QAKIT_DISABLED` are platform-agnostic). Output goes to the Unity log as `[ExceptionKit] ...` (Xcode
+console / Console.app); the file is `exceptions.log` in the app Documents dir (`persistentDataPath`). There is no adb, so
+switch it on with the scripting define `QAKIT_FORCE_ON` on a QA build (never on a store build), or place the flag file
+`exceptionkit.on` through Finder / Xcode file sharing if the game enables `UIFileSharingEnabled`. Testing Tools Box
+reads Android (adb) only.

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.0] - 2026-11-06
+- iOS: output goes to the Unity log (`[PerfKit] ...`) on every non-Android player, not only the Editor. Android path unchanged.
+- Scripting define `QAKIT_FORCE_ON` switches the kit on without a flag file (QA builds only). README gets an iOS section.
+
 ## [0.3.0] - 2026-10-30
 - PlayMode tests (`Tests/Runtime`, assembly `PerfKit.PlayTests`): host created at startup and hidden, `on`/`off` via
   `PerfKit.Enabled`, `MARK`, a real 80 ms spike frame produces `DROP ... scene= ctx=`, `HB` after 5 s. Green on

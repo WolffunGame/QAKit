@@ -201,8 +201,12 @@ namespace QA.PerfKit
 
         private static bool FlagExists()
         {
+#if QAKIT_FORCE_ON
+            return true;   // QA build without a flag file (iOS has no adb); never define on store builds
+#else
             try { return !string.IsNullOrEmpty(FlagFilePath) && File.Exists(FlagFilePath); }
             catch (Exception) { return false; }
+#endif
         }
 
         /// <summary>Logs `on` / `off` when <see cref="IsOn"/> changed since the last line.</summary>

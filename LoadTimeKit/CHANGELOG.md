@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.1.0] - 2026-11-06
+- Docs only: README iOS section (Unity log output, `loadtime.jsonl` location, T0 = engine start so not comparable to Android).
+
 ## [1.0.2] - 2026-10-30
 - `errorList` in the result: every distinct Error / Exception / Assert before Ready with `type`, `ms` since T0,
   `message` (≤ 600 chars), `stack` (≤ 800 chars) and `count`; at most 15 entries, the rest in `errorsDropped`.

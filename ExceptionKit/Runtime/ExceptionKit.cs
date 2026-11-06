@@ -96,8 +96,12 @@ namespace QA.ExceptionKit
 
         private static bool FlagExists()
         {
+#if QAKIT_FORCE_ON
+            return true;   // QA build without a flag file (iOS has no adb); never define on store builds
+#else
             try { return File.Exists(FlagFilePath); }
             catch (Exception) { return false; }
+#endif
         }
 
         private static void SwitchOn()
