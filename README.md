@@ -10,6 +10,8 @@ All compile out when `PRODUCTION` or `QAKIT_DISABLED` is defined.
 | `com.qa.perfkit` | `PerfKit/` | Frame-drop context |
 | `com.qa.firebasedebugkit` | `FirebaseDebugKit/` | iOS only: Firebase debug mode in QA builds, so Testing Tools Box reads Analytics events (not yet verified on a device) |
 
+**Integrating into a game? Start with [INTEGRATION.md](INTEGRATION.md)** (step-by-step guide for game devs, Vietnamese).
+
 ## Install
 
 Add the packages you need to `Packages/manifest.json`. One repo tag covers all packages, and every package's version
