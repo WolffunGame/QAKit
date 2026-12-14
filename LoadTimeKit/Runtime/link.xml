@@ -1,0 +1,6 @@
+<!-- The kit starts itself through RuntimeInitializeOnLoadMethod and no game code calls it, so with Managed Stripping
+     Level Medium/High UnityLinker would drop the whole assembly from IL2CPP builds. ignoreIfMissing: the assembly is
+     not compiled when PRODUCTION or QAKIT_DISABLED is defined, and the linker must not fail on that. -->
+<linker>
+  <assembly fullname="LoadTimeKit.Runtime" preserve="all" ignoreIfMissing="1"/>
+</linker>
