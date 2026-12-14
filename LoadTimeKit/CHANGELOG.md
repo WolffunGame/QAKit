@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.1.2] - 2026-12-14
+- No code change: the version now follows the QAKit repo tag (1.1.2 adds FirebaseDebugKit).
+
 ## [1.1.1] - 2026-12-14
 - `Runtime/link.xml` + `[assembly: AlwaysLinkAssembly]` keep the kit in IL2CPP builds with Managed Stripping Level
   Medium/High: no game code references it (it starts through `RuntimeInitializeOnLoadMethod`), so UnityLinker dropped it.

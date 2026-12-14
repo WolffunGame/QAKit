@@ -1,0 +1,11 @@
+{
+  "name": "com.qa.firebasedebugkit",
+  "version": "1.1.2",
+  "displayName": "QA FirebaseDebugKit",
+  "description": "Turns Firebase debug logging on in iOS QA builds, so Testing Tools Box can read the Analytics events from the device log the way it does on Android. iOS players only, and only in development builds or with QAKIT_FORCE_ON. No Firebase reference, no dependencies. Compiled out when PRODUCTION or QAKIT_DISABLED is defined.",
+  "unity": "2021.3",
+  "dependencies": {},
+  "author": {
+    "name": "QA"
+  }
+}
